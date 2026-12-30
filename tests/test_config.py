@@ -15,8 +15,8 @@ class ModConfigTests(unittest.TestCase):
         cfg = ModManifestConfig.load()
         self.assertEqual(cfg.id, "xenosaga-modern-ui")
         self.assertEqual(cfg.game, "x1")
-        self.assertIsNone(cfg.font_shadow)
-        self.assertIsNone(cfg.font_margin)
+        self.assertIs(cfg.font_shadow, True)
+        self.assertEqual(cfg.font_margin, 0)
 
     def test_roundtrip_with_v050_options(self) -> None:
         base = ModManifestConfig.load()

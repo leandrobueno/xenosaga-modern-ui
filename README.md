@@ -101,12 +101,16 @@ PYTHONPATH=src python -m unittest discover -s tests -v
 
 Tracked publicly on the **[Xenosaga Modern UI Project Board](https://github.com/users/leandrobueno/projects/4)**:
 - **#10** — Episode I UI atlas audit & machine-readable manifest *(Done)*
-- **#11** — Build harness, `mod.toml`, PNG/DDS export, and `zmod check`/`pack` integration *(In progress)*
-- **#12** — 4× HD font redesign (`font0.tex`/`font1.tex` + `#xbox` glyph strip + `font_shadow`/`font_margin`)
+- **#11** — Build harness, `mod.toml`, PNG/DDS export, and `zmod check`/`pack` integration *(Done)*
+- **#12** — 4× HD Inter typography (`Inter Regular` dialogue / `Inter Medium` menus / `#xbox` glyph strips + `mod.toml` tuning) *(In review)*
 - **#13** — 4× window frames, borders, menus, cursors, radar, and labels
 - **#14** — 4× battle HUD, bars, gauges, target cursor (`cur.xtx`), and 4-mode button prompts
 - **#15–#16** — Offline AI upscaling benchmark & per-cell reassembly pipeline for small UI icons
 - **#17–#18** — Style-consistent cropped portrait restoration & alpha-mask reassembly (`64×93`, `63×48`, `40×80`)
+
+## Third-Party Fonts & Licenses
+
+- **Inter** (`assets/fonts/inter/Inter-{Regular,Medium,SemiBold}.ttf`): Copyright © 2016 The Inter Project Authors, licensed under the [SIL Open Font License 1.1](assets/fonts/inter/OFL.txt).
 
 ## License
 
