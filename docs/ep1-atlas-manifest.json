@@ -1,0 +1,915 @@
+{
+  "schema_version": 1,
+  "game": "x1",
+  "engine_baseline": "project-zohar v0.5.0+ (36d4621e) + PR #163 + PR #164",
+  "default_scale": 4,
+  "aspect_correction_round": 0.8571428571428571,
+  "button_modes": ["", "#xbox", "#swap", "#xbox-swap"],
+  "twins": [
+    {
+      "game_path": "data/font0.tex",
+      "role": "Field and battle primary font",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": false,
+          "issues": [12],
+          "notes": "32x32 grid of 20x24 cells: symbols, PS2 face buttons (0xA1DF/0xA1FB/0xA2A2/0xA2A4), full-width ASCII, kana. Hybrid mode overlays targeted EN/PS2 symbols."
+        },
+        {
+          "index": 1,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "skip_en",
+          "clean_room_safe": false,
+          "issues": [12],
+          "notes": "JIS Level 1 Kanji (not used in English gameplay)."
+        },
+        {
+          "index": 2,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "skip_en",
+          "clean_room_safe": false,
+          "issues": [12],
+          "notes": "JIS Level 1 Kanji (not used in English gameplay)."
+        },
+        {
+          "index": 3,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [12],
+          "notes": "Cells 0..703 JIS Level 2 Kanji; cells 704..1017 (rows 22..31, 314 cells) are English proportional Latin & punctuation.",
+          "regions": [
+            { "name": "en_proportional_grid", "grid": { "x": 0, "y": 528, "cell_w": 20, "cell_h": 24, "cols": 32, "rows": 10, "first_cell": 704, "count": 314 }, "pipeline": "procedural", "issue": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/font0.tex#xbox",
+      "role": "Field and battle inline Xbox button glyph strip",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [80, 24],
+          "kind": "font_button_strip",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [12],
+          "notes": "4 cells of 20x24 in order [A, B, X, Y]. Used for both #xbox and #xbox-swap (swap is applied to character codes).",
+          "regions": [
+            { "name": "xbox_glyphs_abxy", "grid": { "x": 0, "y": 0, "cell_w": 20, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/font1.tex",
+      "role": "Menu, shop, and U.M.N. primary font",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": false,
+          "issues": [12],
+          "notes": "32x32 grid of 20x24 cells: symbols, PS2 face buttons, full-width ASCII, kana."
+        },
+        {
+          "index": 1,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "skip_en",
+          "clean_room_safe": false,
+          "issues": [12]
+        },
+        {
+          "index": 2,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "skip_en",
+          "clean_room_safe": false,
+          "issues": [12]
+        },
+        {
+          "index": 3,
+          "size": [640, 768],
+          "kind": "font_sheet",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [12],
+          "regions": [
+            { "name": "en_proportional_grid", "grid": { "x": 0, "y": 528, "cell_w": 20, "cell_h": 24, "cols": 32, "rows": 10, "first_cell": 704, "count": 314 }, "pipeline": "procedural", "issue": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/font1.tex#xbox",
+      "role": "Menu, shop, and U.M.N. inline Xbox button glyph strip",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [80, 24],
+          "kind": "font_button_strip",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [12],
+          "regions": [
+            { "name": "xbox_glyphs_abxy", "grid": { "x": 0, "y": 0, "cell_w": 20, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/endou/cfwin.xtx",
+      "role": "Field dialogue window, cursors, pause credit, and battle message icons",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x378",
+          "console_alpha": false,
+          "button_twins": ["#xbox", "#swap", "#xbox-swap"],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "window_interior", "rect": [0, 0, 128, 128], "pipeline": "procedural", "issue": 13 },
+            { "name": "window_border_right_strip", "rect": [128, 0, 32, 128], "pipeline": "procedural", "issue": 13, "notes": "ew_sprt_set_cursor_uv uses 128..160; end_print win_uv uses 141..147" },
+            { "name": "window_border_bottom_strip", "rect": [0, 128, 128, 32], "pipeline": "procedural", "issue": 13 },
+            { "name": "window_border_corners", "rect": [128, 128, 32, 32], "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_scroll_up", "grid": { "x": 64, "y": 160, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_more_text", "grid": { "x": 0, "y": 176, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_scroll_down", "grid": { "x": 64, "y": 176, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_hand", "grid": { "x": 0, "y": 192, "cell_w": 16, "cell_h": 16, "cols": 8, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "face_buttons_lit", "grid": { "x": 0, "y": 208, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "face_buttons_dim", "grid": { "x": 0, "y": 232, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x36C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "tag_upper_az", "rect": [253, 0, 259, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "tag_lower_az", "rect": [253, 16, 207, 11], "pipeline": "procedural", "issue": 13 },
+            { "name": "pause_snapshot_credit", "rect": [256, 27, 416, 20], "pipeline": "procedural", "issue": 13, "notes": "game_pause_disp.c DrawCredit" },
+            { "name": "num_signs", "rect": [88, 211, 59, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "num_digits_big", "rect": [88, 227, 119, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "num_digits_small", "rect": [88, 243, 119, 13], "pipeline": "procedural", "issue": 13 }
+          ]
+        },
+        {
+          "index": 2,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x368",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [15, 16],
+          "regions": [
+            { "name": "btl_msg_uv_row0", "grid": { "x": 256, "y": 47, "cell_w": 22, "cell_h": 24, "cols": 5, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv_row1", "grid": { "x": 256, "y": 71, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv_row2", "grid": { "x": 256, "y": 95, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv_row3", "grid": { "x": 256, "y": 119, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 3,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x35C",
+          "console_alpha": false,
+          "button_twins": ["#xbox", "#swap", "#xbox-swap"],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13, 14],
+          "regions": [
+            { "name": "btl_msg_uv2_events", "grid": { "x": 281, "y": 143, "cell_w": 18, "cell_h": 46, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "btl_msg_uv2_face_buttons", "grid": { "x": 353, "y": 143, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true }
+          ]
+        },
+        {
+          "index": 4,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x358",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [15, 16],
+          "regions": [
+            { "name": "btl_msg_uv3_icons", "grid": { "x": 160, "y": 0, "cell_w": 20, "cell_h": 24, "cols": 3, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv3_mini_0", "rect": [160, 24, 9, 10], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv3_mini_1", "rect": [169, 24, 13, 10], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "btl_msg_uv3_mini_2", "rect": [182, 24, 11, 10], "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 5,
+          "size": [128, 112],
+          "base": "0x0",
+          "buffer_width": 2,
+          "format": "0x00",
+          "palette": "0xFFFFFFFF",
+          "console_alpha": true,
+          "button_twins": [],
+          "pipeline": "do_not_replace",
+          "clean_room_safe": false,
+          "issues": [],
+          "notes": "Runtime 32-bit save thumbnail slot (thumnail_uv)."
+        }
+      ]
+    },
+    {
+      "game_path": "data/endou/menu01.xtx",
+      "role": "Main menu windows, lettering, icons, pad symbols, and character/A.G.W.S. portraits",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x378",
+          "console_alpha": false,
+          "button_twins": ["#xbox", "#swap", "#xbox-swap"],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "window_interior", "rect": [0, 0, 128, 128], "pipeline": "procedural", "issue": 13 },
+            { "name": "window_border_right_strip", "rect": [141, 0, 6, 128], "pipeline": "procedural", "issue": 13 },
+            { "name": "window_border_bottom_strip", "rect": [0, 141, 128, 6], "pipeline": "procedural", "issue": 13 },
+            { "name": "window_border_corners", "rect": [141, 141, 6, 6], "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_scroll_up", "grid": { "x": 64, "y": 160, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_more_text", "grid": { "x": 0, "y": 176, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_scroll_down", "grid": { "x": 64, "y": 176, "cell_w": 16, "cell_h": 16, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "cursor_hand", "grid": { "x": 0, "y": 192, "cell_w": 16, "cell_h": 16, "cols": 8, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "face_buttons_lit", "grid": { "x": 0, "y": 208, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "face_buttons_dim", "grid": { "x": 0, "y": 232, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "shoulder_tabs_r", "grid": { "x": 160, "y": 20, "cell_w": 29, "cell_h": 20, "cols": 2, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "shoulder_tabs_l", "grid": { "x": 160, "y": 60, "cell_w": 29, "cell_h": 20, "cols": 2, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "page_arrows", "grid": { "x": 218, "y": 0, "cell_w": 29, "cell_h": 20, "cols": 1, "rows": 2 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "shoulder_tab_square", "grid": { "x": 218, "y": 40, "cell_w": 22, "cell_h": 22, "cols": 1, "rows": 2 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "others_small_16", "rect": [160, 80, 16, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "others_small_8", "rect": [176, 80, 8, 8], "pipeline": "procedural", "issue": 13 },
+            { "name": "others_badge_32", "rect": [209, 232, 32, 24], "pipeline": "procedural", "issue": 13 },
+            { "name": "win_header_strip", "rect": [512, 186, 165, 24], "pipeline": "procedural", "issue": 13 }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x36C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "tag_upper_az", "rect": [253, 0, 259, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "tag_lower_az", "rect": [253, 16, 207, 11], "pipeline": "procedural", "issue": 13 },
+            { "name": "num_signs", "rect": [88, 211, 59, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "num_digits_big", "rect": [88, 227, 119, 16], "pipeline": "procedural", "issue": 13 },
+            { "name": "num_digits_small", "rect": [88, 243, 119, 13], "pipeline": "procedural", "issue": 13 },
+            { "name": "name_uv_kosmos", "rect": [256, 210, 105, 24], "pipeline": "procedural", "issue": 13 }
+          ]
+        },
+        {
+          "index": 2,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x37C",
+          "console_alpha": false,
+          "button_twins": ["#xbox", "#xbox-swap"],
+          "pipeline": "mixed",
+          "clean_room_safe": false,
+          "issues": [13, 15, 16],
+          "notes": "#xbox-swap MUST be emitted identically to #xbox because x1_battle_ui.c looks up #xbox-swap whenever mode==3.",
+          "regions": [
+            { "name": "pad2_row0_lit", "grid": { "x": 256, "y": 67, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "pad2_row1_dim", "grid": { "x": 256, "y": 91, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "pad2_row2_l1r1", "grid": { "x": 256, "y": 115, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "pad2_row3_l2r2", "grid": { "x": 256, "y": 139, "cell_w": 22, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 13, "button_variant_affected": true },
+            { "name": "icom_row0", "grid": { "x": 388, "y": 67, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_row1", "grid": { "x": 388, "y": 91, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_row2", "grid": { "x": 388, "y": 115, "cell_w": 20, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_row3", "grid": { "x": 388, "y": 139, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_row4", "grid": { "x": 388, "y": 163, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_row5", "grid": { "x": 388, "y": 187, "cell_w": 20, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_left_row0", "grid": { "x": 256, "y": 162, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_left_row1", "grid": { "x": 256, "y": 186, "cell_w": 20, "cell_h": 24, "cols": 3, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "icom_empty_slot", "rect": [388, 211, 20, 24], "pipeline": "procedural", "issue": 13 },
+            { "name": "icom_hand_lr", "grid": { "x": 468, "y": 187, "cell_w": 16, "cell_h": 16, "cols": 2, "rows": 1 }, "pipeline": "procedural", "issue": 13 },
+            { "name": "win_checkmark", "rect": [316, 187, 20, 24], "pipeline": "procedural", "issue": 13 }
+          ]
+        },
+        {
+          "index": 3,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x3BC",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [16, 18],
+          "regions": [
+            { "name": "face_puti_row0", "grid": { "x": 896, "y": 0, "cell_w": 20, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "face_puti_row1", "grid": { "x": 896, "y": 24, "cell_w": 20, "cell_h": 24, "cols": 5, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 4,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x3B8",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face_agws_row0", "grid": { "x": 768, "y": 93, "cell_w": 63, "cell_h": 48, "stride_x": 64, "cols": 4, "rows": 1 }, "pipeline": "portrait", "issue": 18 },
+            { "name": "face_agws_row1", "grid": { "x": 768, "y": 141, "cell_w": 63, "cell_h": 48, "stride_x": 64, "cols": 4, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 5,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x38C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face00", "grid": { "x": 512, "y": 0, "cell_w": 64, "cell_h": 93, "cols": 2, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 6,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x398",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face01", "grid": { "x": 640, "y": 0, "cell_w": 64, "cell_h": 93, "cols": 2, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 7,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x39C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face02", "grid": { "x": 512, "y": 93, "cell_w": 64, "cell_h": 93, "cols": 2, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 8,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x3A8",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face03", "grid": { "x": 640, "y": 93, "cell_w": 64, "cell_h": 93, "cols": 2, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 9,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x3AC",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "portrait",
+          "clean_room_safe": false,
+          "issues": [17, 18],
+          "regions": [
+            { "name": "face04", "grid": { "x": 768, "y": 0, "cell_w": 64, "cell_h": 93, "cols": 2, "rows": 1 }, "pipeline": "portrait", "issue": 18 }
+          ]
+        },
+        {
+          "index": 10,
+          "size": [128, 112],
+          "base": "0x0",
+          "buffer_width": 2,
+          "format": "0x00",
+          "palette": "0xFFFFFFFF",
+          "console_alpha": true,
+          "button_twins": [],
+          "pipeline": "do_not_replace",
+          "clean_room_safe": false,
+          "issues": [],
+          "notes": "Runtime save thumbnail buffer."
+        },
+        {
+          "index": 11,
+          "size": [512, 128],
+          "base": "0x0",
+          "buffer_width": 8,
+          "format": "0x00",
+          "palette": "0xFFFFFFFF",
+          "console_alpha": true,
+          "button_twins": [],
+          "pipeline": "do_not_replace",
+          "clean_room_safe": false,
+          "issues": [],
+          "notes": "Legacy raw 32-bit upload fallback."
+        }
+      ]
+    },
+    {
+      "game_path": "data/endou/menu02.xtx",
+      "role": "Help bar, Ether, Segment File, and U.M.N. menu artwork",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x378",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [16],
+          "regions": [
+            { "name": "ether_uv_cards", "grid": { "x": 0, "y": 0, "cell_w": 38, "cell_h": 48, "cols": 3, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "ether_uv_emblem", "rect": [114, 0, 46, 56], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "ether_uv_mini", "rect": [160, 0, 13, 16], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn_uv_panels", "grid": { "x": 0, "y": 0, "cell_w": 102, "cell_h": 128, "cols": 2, "rows": 2 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn_uv_small_icons", "grid": { "x": 256, "y": 48, "cell_w": 20, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn_uv_med_icons", "grid": { "x": 256, "y": 0, "cell_w": 38, "cell_h": 48, "cols": 3, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn_uv_banner", "rect": [512, 0, 511, 96], "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x36C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [16],
+          "regions": [
+            { "name": "seg_uv_full", "rect": [0, 0, 752, 201], "pipeline": "ai_upscale", "issue": 16, "notes": "24 Segment File sprites (end_print.c seg_uv[0..23])" },
+            { "name": "umn3_uv", "grid": { "x": 448, "y": 0, "cell_w": 22, "cell_h": 26, "cols": 2, "rows": 2 }, "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 2,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x37C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "mixed",
+          "clean_room_safe": true,
+          "issues": [13, 16],
+          "notes": "Clean-room procedural build replaces others2_uv help bar; hybrid build also upscales umn2_uv.",
+          "regions": [
+            { "name": "others2_help_bar_line", "rect": [0, 201, 500, 7], "pipeline": "procedural", "issue": 13 },
+            { "name": "others2_help_bar_bg", "rect": [0, 208, 384, 48], "pipeline": "procedural", "issue": 13 },
+            { "name": "others2_help_bar_left", "rect": [230, 56, 10, 72], "pipeline": "procedural", "issue": 13 },
+            { "name": "umn2_uv_0", "rect": [370, 0, 38, 40], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn2_uv_1", "rect": [408, 0, 40, 40], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn2_uv_2", "rect": [370, 40, 38, 40], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "umn2_uv_3", "rect": [408, 40, 38, 40], "pipeline": "ai_upscale", "issue": 16 }
+          ]
+        },
+        {
+          "index": 3,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x368",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "ai_upscale",
+          "clean_room_safe": false,
+          "issues": [16]
+        },
+        {
+          "index": 4,
+          "size": [512, 128],
+          "base": "0x0",
+          "buffer_width": 8,
+          "format": "0x00",
+          "palette": "0xFFFFFFFF",
+          "console_alpha": true,
+          "button_twins": [],
+          "pipeline": "do_not_replace",
+          "clean_room_safe": false,
+          "issues": [],
+          "notes": "Legacy raw 32-bit upload fallback."
+        }
+      ]
+    },
+    {
+      "game_path": "data/endou/umn/umn00.xtx",
+      "role": "U.M.N. terminal interface sheets (secondary wave)",
+      "pictures": [
+        { "index": 0, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x378", "console_alpha": false, "button_twins": [], "pipeline": "mixed", "clean_room_safe": false, "issues": [13, 16] },
+        { "index": 1, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x37C", "console_alpha": true, "button_twins": [], "pipeline": "mixed", "clean_room_safe": false, "issues": [13, 16], "notes": "Console alpha (128 opaque)!" },
+        { "index": 2, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x36C", "console_alpha": false, "button_twins": [], "pipeline": "mixed", "clean_room_safe": false, "issues": [13, 16] },
+        { "index": 3, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x368", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 4, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x38C", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 5, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x398", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 6, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x39C", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 7, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x3A8", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 8, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x3AC", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 9, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x3B8", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 10, "size": [1024, 256], "base": "0x0", "buffer_width": 16, "format": "0x13", "palette": "0x3BC", "console_alpha": false, "button_twins": [], "pipeline": "ai_upscale", "clean_room_safe": false, "issues": [16] },
+        { "index": 11, "size": [512, 128], "base": "0x0", "buffer_width": 8, "format": "0x00", "palette": "0xFFFFFFFF", "console_alpha": true, "button_twins": [], "pipeline": "do_not_replace", "clean_room_safe": false, "issues": [] }
+      ]
+    },
+    {
+      "game_path": "data/yajima/cf_rader00.xtx",
+      "role": "Field radar grid and side bars",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [256, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x338",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "radar_grid", "rect": [0, 0, 128, 128], "pipeline": "procedural", "issue": 13 }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [256, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x33C",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "radar_bar_left", "rect": [128, 0, 8, 144], "pipeline": "procedural", "issue": 13 },
+            { "name": "radar_bar_right", "rect": [136, 0, 8, 144], "pipeline": "procedural", "issue": 13 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/yajima/title_obj.xtx",
+      "role": "Title screen menu labels (optional/deferred due to synthesized OPTIONS row)",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [120, 72],
+          "base": "0x0",
+          "buffer_width": 8,
+          "format": "0x00",
+          "palette": "0xFFFFFFFF",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "deferred",
+          "clean_room_safe": true,
+          "issues": [13],
+          "regions": [
+            { "name": "title_labels", "grid": { "x": 0, "y": 0, "cell_w": 120, "cell_h": 18, "cols": 1, "rows": 4 }, "pipeline": "deferred", "issue": 13 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/yamamoto/stat/stat.xtx",
+      "role": "Battle HUD status cards, digits, button prompts, status icons, map, turn order, battle portraits, and battle font",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2E4",
+          "console_alpha": false,
+          "button_twins": ["#xbox", "#swap", "#xbox-swap"],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "regions": [
+            { "name": "damage_digits", "grid": { "x": 0, "y": 106, "cell_w": 15, "cell_h": 22, "cols": 10, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "acting_pointer_frames", "grid": { "x": 0, "y": 128, "cell_w": 16, "cell_h": 16, "cols": 8, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "big_digits", "grid": { "x": 0, "y": 144, "cell_w": 12, "cell_h": 16, "cols": 10, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "big_slash", "rect": [122, 144, 8, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "small_digits_and_signs", "grid": { "x": 0, "y": 160, "cell_w": 10, "cell_h": 13, "cols": 13, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "stat_labels_hp_ep_ap_bg", "grid": { "x": 0, "y": 174, "cell_w": 18, "cell_h": 12, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "foot_bar_change_boost", "rect": [76, 175, 179, 12], "pipeline": "procedural", "issue": 14, "button_variant_affected": true },
+            { "name": "face_buttons_lit", "grid": { "x": 0, "y": 192, "cell_w": 24, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 14, "button_variant_affected": true },
+            { "name": "face_buttons_dim", "grid": { "x": 0, "y": 216, "cell_w": 24, "cell_h": 24, "cols": 4, "rows": 1 }, "pipeline": "procedural", "issue": 14, "button_variant_affected": true },
+            { "name": "name_plate_quarter", "rect": [131, 195, 58, 13], "pipeline": "procedural", "issue": 14 },
+            { "name": "callout_crtc", "rect": [132, 209, 43, 14], "pipeline": "procedural", "issue": 14 },
+            { "name": "callout_st", "rect": [132, 223, 43, 14], "pipeline": "procedural", "issue": 14 },
+            { "name": "callout_miss", "rect": [132, 237, 43, 14], "pipeline": "procedural", "issue": 14 },
+            { "name": "callout_rev", "rect": [175, 209, 31, 14], "pipeline": "procedural", "issue": 14 },
+            { "name": "callout_def", "rect": [175, 223, 31, 14], "pipeline": "procedural", "issue": 14 },
+            { "name": "ap_arrow_lit", "rect": [0, 240, 24, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "ap_arrow_dim", "rect": [24, 240, 24, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "bp_bar_frame", "rect": [48, 240, 60, 16], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2E0",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "mixed",
+          "clean_room_safe": false,
+          "issues": [14, 15, 16, 18],
+          "regions": [
+            { "name": "status_icons_row0", "grid": { "x": 0, "y": 0, "cell_w": 22, "cell_h": 24, "cols": 5, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "status_icons_row1", "grid": { "x": 0, "y": 24, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "status_icons_row2", "grid": { "x": 0, "y": 48, "cell_w": 22, "cell_h": 24, "cols": 6, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "status_face_cell", "rect": [0, 72, 22, 24], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "status_icons_row3", "grid": { "x": 22, "y": 72, "cell_w": 22, "cell_h": 24, "cols": 5, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "hi_critical_pill", "rect": [124, 0, 132, 24], "pipeline": "procedural", "issue": 14 },
+            { "name": "hi_critical_text", "rect": [155, 25, 97, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "point_x_text", "rect": [177, 42, 65, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "point_mult_digits", "grid": { "x": 177, "y": 59, "cell_w": 24, "cell_h": 16, "cols": 3, "rows": 1 }, "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 2,
+          "size": [1024, 256],
+          "base": "0xC0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2F4",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "regions": [
+            { "name": "map_panel_quarter", "rect": [0, 0, 64, 63], "pipeline": "procedural", "issue": 14 },
+            { "name": "map_group_mark_top", "rect": [0, 64, 12, 11], "pipeline": "procedural", "issue": 14 },
+            { "name": "map_group_mark_bottom", "rect": [0, 75, 12, 11], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 3,
+          "size": [1024, 256],
+          "base": "0xC0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2E4",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "mixed",
+          "clean_room_safe": false,
+          "issues": [14, 16, 18],
+          "regions": [
+            { "name": "turn_faces_main", "grid": { "x": 65, "y": 1, "cell_w": 20, "cell_h": 24, "stride_x": 21, "stride_y": 25, "cols": 3, "rows": 5 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "turn_faces_extra", "grid": { "x": 193, "y": 1, "cell_w": 20, "cell_h": 24, "stride_x": 21, "cols": 3, "rows": 1 }, "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "boost_emblem_small", "rect": [128, 32, 24, 15], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "boost_emblem_plate", "rect": [154, 96, 85, 31], "pipeline": "ai_upscale", "issue": 16 },
+            { "name": "event_slot_frame", "rect": [128, 50, 24, 78], "pipeline": "procedural", "issue": 14 },
+            { "name": "event_card_0", "rect": [154, 1, 18, 46], "pipeline": "procedural", "issue": 14 },
+            { "name": "event_card_1", "rect": [173, 1, 18, 46], "pipeline": "procedural", "issue": 14 },
+            { "name": "event_card_2", "rect": [154, 48, 18, 46], "pipeline": "procedural", "issue": 14 },
+            { "name": "event_card_3", "rect": [173, 48, 18, 46], "pipeline": "procedural", "issue": 14 },
+            { "name": "turn_face_frame", "rect": [192, 32, 25, 29], "pipeline": "procedural", "issue": 14 },
+            { "name": "turn_active_frame", "rect": [216, 64, 28, 33], "pipeline": "procedural", "issue": 14 },
+            { "name": "turn_pointer_sm", "rect": [192, 62, 16, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "turn_pointer_lg", "rect": [192, 78, 16, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "letter_b", "rect": [240, 32, 16, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "letter_g", "rect": [224, 48, 16, 16], "pipeline": "procedural", "issue": 14 },
+            { "name": "letter_m", "rect": [240, 48, 16, 16], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 4,
+          "size": [1024, 256],
+          "base": "0xC0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2D4",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "regions": [
+            { "name": "map_panel_quarter", "rect": [0, 0, 64, 63], "pipeline": "procedural", "issue": 14 },
+            { "name": "map_group_mark_top", "rect": [0, 64, 12, 11], "pipeline": "procedural", "issue": 14 },
+            { "name": "map_group_mark_bottom", "rect": [0, 75, 12, 11], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 5,
+          "size": [1024, 256],
+          "base": "0x40",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2F0",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "mixed",
+          "clean_room_safe": false,
+          "issues": [14, 17, 18],
+          "regions": [
+            { "name": "battle_portraits_row0", "grid": { "x": 0, "y": 0, "cell_w": 40, "cell_h": 80, "cols": 6, "rows": 1 }, "pipeline": "portrait", "issue": 18 },
+            { "name": "battle_portraits_row1", "grid": { "x": 0, "y": 80, "cell_w": 40, "cell_h": 80, "cols": 6, "rows": 1 }, "pipeline": "portrait", "issue": 18 },
+            { "name": "battle_portraits_row2", "grid": { "x": 0, "y": 160, "cell_w": 40, "cell_h": 80, "cols": 5, "rows": 1 }, "pipeline": "portrait", "issue": 18 },
+            { "name": "active_unit_glow", "rect": [200, 160, 55, 80], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 6,
+          "size": [1024, 256],
+          "base": "0x80",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x2D0",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "notes": "25 columns of 10x18 cells. Indices 1..62 = 0-9A-Za-z; idx 147 = '.'; idx 152..154 = apostrophe; idx 177 = '/'; idx 197 = '-'.",
+          "regions": [
+            { "name": "battle_font_alnum", "grid": { "x": 0, "y": 0, "cell_w": 10, "cell_h": 18, "cols": 25, "rows": 3 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "battle_font_period", "rect": [220, 90, 10, 18], "pipeline": "procedural", "issue": 14 },
+            { "name": "battle_font_apostrophes", "grid": { "x": 20, "y": 108, "cell_w": 10, "cell_h": 18, "cols": 3, "rows": 1 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "battle_font_slash", "rect": [20, 126, 10, 18], "pipeline": "procedural", "issue": 14 },
+            { "name": "battle_font_hyphen", "rect": [220, 126, 10, 18], "pipeline": "procedural", "issue": 14 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/yamamoto/stat/manu.xtx",
+      "role": "Battle command window bars and labels",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [1024, 256],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x40",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "regions": [
+            { "name": "command_bars", "grid": { "x": 0, "y": 0, "cell_w": 142, "cell_h": 32, "cols": 1, "rows": 4 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "command_words", "grid": { "x": 143, "y": 0, "cell_w": 105, "cell_h": 20, "cols": 1, "rows": 7 }, "pipeline": "procedural", "issue": 14 }
+          ]
+        }
+      ]
+    },
+    {
+      "game_path": "data/yamamoto/stat/cur.xtx",
+      "role": "Battle target cursor arrow and spinning ground ring (enemy & ally palettes)",
+      "pictures": [
+        {
+          "index": 0,
+          "size": [128, 128],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x20",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "notes": "Enemy target cursor palette.",
+          "regions": [
+            { "name": "target_arrow_frames", "grid": { "x": 0, "y": 0, "cell_w": 36, "cell_h": 50, "cols": 3, "rows": 2 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "ground_ring", "rect": [99, 99, 29, 29], "pipeline": "procedural", "issue": 14 }
+          ]
+        },
+        {
+          "index": 1,
+          "size": [128, 128],
+          "base": "0x0",
+          "buffer_width": 16,
+          "format": "0x13",
+          "palette": "0x28",
+          "console_alpha": false,
+          "button_twins": [],
+          "pipeline": "procedural",
+          "clean_room_safe": true,
+          "issues": [14],
+          "notes": "Ally target cursor palette.",
+          "regions": [
+            { "name": "target_arrow_frames", "grid": { "x": 0, "y": 0, "cell_w": 36, "cell_h": 50, "cols": 3, "rows": 2 }, "pipeline": "procedural", "issue": 14 },
+            { "name": "ground_ring", "rect": [99, 99, 29, 29], "pipeline": "procedural", "issue": 14 }
+          ]
+        }
+      ]
+    }
+  ]
+}
