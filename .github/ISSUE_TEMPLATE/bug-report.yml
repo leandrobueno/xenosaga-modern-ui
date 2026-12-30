@@ -1,0 +1,38 @@
+name: Bug Report
+description: Track a visual misalignment, pipeline defect, or zmod validation failure.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Legal Reminder (Public Repo):** Do not attach PS2 game screenshots, extracted textures, or disc files. Describe sprite/atlas coordinates, texel offsets, and `zmod` logs in text instead.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Bug Summary
+      description: Clear description of the defect.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment / Version
+      description: Project Zohar commit/version, Episode (I/II/III), mod branch/commit, `zmod` command.
+    validations:
+      required: false
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction & Evidence
+      description: Steps to reproduce, affected files/atlas cells, and `zmod` / compiler output.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs. Actual Behavior
+    validations:
+      required: false

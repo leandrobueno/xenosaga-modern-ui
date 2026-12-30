@@ -1,0 +1,40 @@
+name: Research / Decision Spike
+description: Investigate a technical question, benchmark upscalers/pipelines, or record an architectural decision.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Legal Reminder (Public Repo):** Do not attach extracted PS2 textures or game screenshots. Use text metrics, atlas coordinates, or synthetic/procedural samples.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question / Hypothesis
+      description: What are we trying to learn or decide?
+    validations:
+      required: true
+
+  - type: textarea
+    id: options
+    attributes:
+      label: Options to Evaluate
+      description: Candidate approaches, models, or upstream design paths.
+    validations:
+      required: false
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: Evaluation Criteria
+      description: Quality, alignment accuracy, performance, upstream maintainability, licensing, etc.
+    validations:
+      required: false
+
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: Findings & Final Decision
+      description: Update once concluded (or attach deep benchmarks as an Issue Artifact).
+      value: "_Pending investigation._"
+    validations:
+      required: false

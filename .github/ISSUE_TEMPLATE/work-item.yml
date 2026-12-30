@@ -1,0 +1,47 @@
+name: Work Item (Feature / Task / Epic)
+description: Structured spec & living memory anchor for mod or upstream PR work.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Legal Reminder (Public Repo):** Never attach PS2 disc files, extracted game textures, audio, or copyrighted game screenshots/captures. Keep visual game comparisons local; attach only code/pipeline specs, metrics, and original procedural vector mockups.
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: One concise paragraph stating what success looks like.
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Context & Technical Constraints
+      description: Relevant files/atlases, upstream PR boundaries, target repo (`xenosaga-modern-ui` vs `project-zohar`), and non-goals.
+    validations:
+      required: false
+
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done
+      description: Actionable checklist items (`- [ ] ...`) used to track completion.
+      value: |
+        - [ ] Implementation complete
+        - [ ] Validated (`zmod check` / build & tests)
+        - [ ] No extracted/copyrighted PS2 assets committed
+    validations:
+      required: true
+
+  - type: textarea
+    id: state
+    attributes:
+      label: Current State & Links
+      description: Living summary updated as work progresses (active branch, commits, linked upstream/mod PRs, key artifacts).
+      value: |
+        - **Branch:** TBD
+        - **Linked PRs:** None yet
+        - **Key Decisions / Summary:** _Updated at milestones or thread compaction._
+    validations:
+      required: false
