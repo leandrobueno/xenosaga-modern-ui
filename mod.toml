@@ -1,0 +1,11 @@
+id = "xenosaga-modern-ui"
+name = "Xenosaga Modern UI"
+version = "0.1.0"
+game = "x1"
+author = "Leandro Bueno"
+description = "Clean 4x HD interface, typography, battle HUD, and multi-controller button prompts for Episode I on Project Zohar."
+
+# Project Zohar v0.5.0+ optional text tuning (enabled once #12 HD fonts land):
+# font_shadow = false
+# font_margin = 1
+# caption_background = false

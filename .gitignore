@@ -4,9 +4,12 @@ __pycache__/
 .venv/
 venv/
 .pytest_cache/
+.ruff_cache/
+*.egg-info/
 
-# Local extracted PS2 assets, upscaled outputs, built packs, and captures (NEVER commit)
+# Local extracted PS2 assets, upscaled outputs, portrait caches, built packs, and captures (NEVER commit)
 extracted/
+cache/
 out/
 dist/
 build/
